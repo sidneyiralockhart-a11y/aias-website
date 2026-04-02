@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIAS — AI Integration & Automation Services</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #16a671;
+    --green-dark: #0d7a52;
+    --green-light: #e8f7f1;
+    --green-mid: #c2ead8;
+    --black: #0e0f0d;
+    --off-white: #f7f6f2;
+    --gray: #6b6b67;
+    --gray-light: #e8e7e2;
+    --gray-mid: #c4c3be;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--off-white);
+    border-bottom: 1px solid var(--gray-light);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    color: var(--black);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--green); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color .15s;
+  }
+
+  .nav-links a:hover { color: var(--black); }
+
+  .nav-cta {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 18px;
+    background: var(--black);
+    color: var(--white);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background .15s;
+  }
+
+  .nav-cta:hover { background: var(--green-dark); }
+
+  /* HERO */
+  .hero {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 6rem 2rem 5rem;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--green-dark);
+    background: var(--green-light);
+    border: 1px solid var(--green-mid);
+    padding: 5px 14px;
+    border-radius: 99px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 58px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -.03em;
+    color: var(--black);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 strong {
+    font-weight: 500;
+    color: var(--green);
+  }
+
+  .hero p {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--gray);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 13px 26px;
+    background: var(--green);
+    color: var(--white);
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--green-dark); }
+
+  .btn-ghost {
+    font-size: 14px;
+    color: var(--gray);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color .15s;
+  }
+
+  .btn-ghost:hover { color: var(--black); }
+
+  .btn-ghost::after { content: '→'; }
+
+  /* SOCIAL PROOF BAR */
+  .proof-bar {
+    background: var(--black);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .proof-item {
+    text-align: center;
+    color: var(--white);
+  }
+
+  .proof-item strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--green);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .proof-item span {
+    font-size: 12px;
+    color: var(--gray-mid);
+    letter-spacing: .02em;
+  }
+
+  /* SECTION SHARED */
+  section {
+    padding: 5rem 2rem;
+  }
+
+  .section-inner {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 1rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .section-title {
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 300;
+    letter-spacing: -.02em;
+    color: var(--black);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .section-title strong { font-weight: 500; }
+
+  .section-sub {
+    font-size: 16px;
+    color: var(--gray);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* SERVICES */
+  .services { background: var(--white); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--gray-light);
+    border: 1px solid var(--gray-light);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 1.75rem;
+    transition: background .15s;
+  }
+
+  .service-card:hover { background: var(--off-white); }
+
+  .service-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--green-light);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 16px;
+  }
+
+  .service-card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--black);
+    margin-bottom: .5rem;
+  }
+
+  .service-card p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* HOW IT WORKS */
+  .how { background: var(--off-white); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+
+  .step {
+    position: relative;
+    padding-left: 0;
+  }
+
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--green);
+    letter-spacing: .06em;
+    margin-bottom: .75rem;
+    display: block;
+  }
+
+  .step h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--black);
+    margin-bottom: .5rem;
+  }
+
+  .step p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.65;
+  }
+
+  .step-divider {
+    width: 32px;
+    height: 1px;
+    background: var(--green);
+    margin-bottom: 1rem;
+  }
+
+  /* WHO WE SERVE */
+  .who { background: var(--white); }
+
+  .who-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+  }
+
+  .who-card {
+    padding: 1.25rem;
+    border: 1px solid var(--gray-light);
+    border-radius: 10px;
+    transition: border-color .15s, background .15s;
+    cursor: default;
+  }
+
+  .who-card:hover {
+    border-color: var(--green-mid);
+    background: var(--green-light);
+  }
+
+  .who-card .icon { font-size: 20px; margin-bottom: .5rem; display: block; }
+
+  .who-card h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--black);
+    margin-bottom: 3px;
+  }
+
+  .who-card p {
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--black);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  .cta-section .section-label { color: var(--green); }
+
+  .cta-section .section-title {
+    color: var(--white);
+    margin-bottom: .75rem;
+  }
+
+  .cta-section .section-sub {
+    color: var(--gray-mid);
+    margin: 0 auto 2.5rem;
+  }
+
+  .cta-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    background: #1a1b19;
+    border: 1px solid #2a2b28;
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    max-width: 440px;
+    width: 100%;
+  }
+
+  .cta-box p {
+    font-size: 13px;
+    color: var(--gray-mid);
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .cta-box .btn-primary {
+    width: 100%;
+    text-align: center;
+    padding: 14px;
+    font-size: 15px;
+  }
+
+  .cta-note {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: .5rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid #1e1f1c;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .footer-logo span { color: var(--green); }
+
+  footer p {
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  footer a {
+    font-size: 12px;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color .15s;
+  }
+
+  footer a:hover { color: var(--green); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge { animation: fadeUp .4s ease both; }
+  .hero h1    { animation: fadeUp .4s ease .1s both; }
+  .hero p     { animation: fadeUp .4s ease .2s both; }
+  .hero-actions { animation: fadeUp .4s ease .3s both; }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .proof-bar { gap: 1.5rem; }
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">AI<span>AS</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#who">Who we serve</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get free audit</a>
+</nav>
+
+<!-- HERO -->
+<section style="padding: 0; background: var(--off-white);">
+  <div class="hero">
+    <div class="hero-badge">Now serving Lawrence, KS & surrounding areas</div>
+    <h1>Your business runs on time.<br><strong>Let AI give it back.</strong></h1>
+    <p>We help small businesses plug AI and automation into their existing workflow — saving 10+ hours a week without hiring anyone new.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book a free audit</a>
+      <a href="#how" class="btn-ghost">See how it works</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF BAR -->
+<div class="proof-bar">
+  <div class="proof-item">
+    <strong>10+</strong>
+    <span>Hours saved per week</span>
+  </div>
+  <div class="proof-item">
+    <strong>30min</strong>
+    <span>Free audit, no obligation</span>
+  </div>
+  <div class="proof-item">
+    <strong>$0</strong>
+    <span>Upfront to get started</span>
+  </div>
+  <div class="proof-item">
+    <strong>48hr</strong>
+    <span>Average setup time</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="section-inner">
+    <div class="section-label">What we do</div>
+    <h2 class="section-title">Everything your business does manually,<br><strong>we automate.</strong></h2>
+    <p class="section-sub">We identify the biggest time and revenue leaks in your business and plug them with AI — fast.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Workflow automation</h3>
+        <p>Eliminate repetitive tasks. Connect your tools so data moves automatically between apps — no manual entry.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💬</div>
+        <h3>AI chatbots</h3>
+        <p>Answer questions, book appointments, and follow up on leads 24/7 — even while you sleep.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📈</div>
+        <h3>Lead follow-up</h3>
+        <p>Automated sequences that respond to new leads instantly and keep prospects warm until they're ready.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔗</div>
+        <h3>Systems integration</h3>
+        <p>Connect your CRM, calendar, email and payment tools into one seamless operation that runs itself.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📅</div>
+        <h3>Booking automation</h3>
+        <p>Stop losing appointments to no-shows. Automated reminders, confirmations, and rebooking flows.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <h3>Custom AI tools</h3>
+        <p>Internal tools built specifically for your business — proposal generators, reporting dashboards, and more.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="how">
+  <div class="section-inner">
+    <div class="section-label">How it works</div>
+    <h2 class="section-title">Simple process.<br><strong>Real results.</strong></h2>
+    <p class="section-sub">We handle everything technical. You just show up to a 30-minute call and watch your business get faster.</p>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">STEP 01</span>
+        <div class="step-divider"></div>
+        <h3>Free revenue leak audit</h3>
+        <p>We spend 30 minutes learning your business. No pitch, no pressure. We map exactly where you're losing time and money.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">STEP 02</span>
+        <div class="step-divider"></div>
+        <h3>Custom automation plan</h3>
+        <p>We show you the 3 highest-impact automations for your specific situation and exactly what they'll save you per week.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">STEP 03</span>
+        <div class="step-divider"></div>
+        <h3>We build and deploy</h3>
+        <p>You don't touch a thing. We set it up, test it, and hand it over running. You just start seeing the results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section id="who" class="who">
+  <div class="section-inner">
+    <div class="section-label">Who we serve</div>
+    <h2 class="section-title">Built for small businesses<br><strong>doing big things.</strong></h2>
+    <p class="section-sub">We specialize in owner-operated businesses that are too busy to figure out AI themselves.</p>
+    <div class="who-grid">
+      <div class="who-card">
+        <span class="icon">🏠</span>
+        <h4>Real estate agents</h4>
+        <p>Lead follow-up & CRM automation</p>
+      </div>
+      <div class="who-card">
+        <span class="icon">🍽️</span>
+        <h4>Restaurants</h4>
+        <p>Reservations & review automation</p>
+      </div>
+      <div class="who-card">
+        <span class="icon">✂️</span>
+        <h4>Salons & barbershops</h4>
+        <p>Booking & no-show reduction</p>
+      </div>
+      <div class="who-card">
+        <span class="icon">🔧</span>
+        <h4>Contractors</h4>
+        <p>Lead response & quote automation</p>
+      </div>
+      <div class="who-card">
+        <span class="icon">💼</span>
+        <h4>Consultants</h4>
+        <p>Client onboarding & reporting</p>
+      </div>
+      <div class="who-card">
+        <span class="icon">🛒</span>
+        <h4>E-commerce</h4>
+        <p>Support & abandoned cart recovery</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <div class="section-inner">
+    <div class="section-label">Get started</div>
+    <h2 class="section-title">Find out what AI can do<br><strong>for your business.</strong></h2>
+    <p class="section-sub" style="color: #888; margin: 0 auto 2rem;">30 minutes. No obligation. We'll show you exactly where you're losing time and money — for free.</p>
+    <div class="cta-box">
+      <p>Ready to save 10+ hours a week? Book your free revenue leak audit with Sidney at AIAS.</p>
+      <a href="mailto:aiasservices@gmail.com" class="btn-primary">Book your free audit</a>
+      <span class="cta-note">No credit card. No commitment. Just clarity.</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">AI<span>AS</span></a>
+  <p>AI Integration & Automation Services — Lawrence, KS</p>
+  <p>Founded by Sidney Lockhart &nbsp;·&nbsp; <a href="mailto:aiasservices@gmail.com">aiasservices@gmail.com</a></p>
+</footer>
+
+</body>
+</html>
